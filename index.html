@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo-Grid XO - Premium Cyberpunk Tic-Tac-Toe</title>
+    <!-- Import Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Link Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Ambient glowing backgrounds -->
+    <div class="glow-sphere glow-sphere-1"></div>
+    <div class="glow-sphere glow-sphere-2"></div>
+
+    <div class="game-container">
+        <!-- Top Toolbar -->
+        <div class="toolbar">
+            <div class="logo">
+                <span class="logo-neo">NEO</span><span class="logo-grid">GRID</span>
+            </div>
+            
+            <!-- Dark / Light Theme Toggle -->
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Game Mode Selector -->
+        <div class="mode-selector">
+            <button class="mode-btn active" id="btn-pvp">
+                👥 Local 2P
+            </button>
+            <button class="mode-btn" id="btn-pve">
+                🤖 AI Bot
+            </button>
+        </div>
+
+        <!-- Scoreboard Panel -->
+        <div class="scoreboard-panel">
+            <div class="score-card x-score" id="score-card-x">
+                <span class="player-icon">X</span>
+                <span class="score-label">PLAYER X</span>
+                <span class="score-number" id="score-x">0</span>
+            </div>
+            <div class="score-card draw-score">
+                <span class="player-icon draw-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                </span>
+                <span class="score-label">DRAWS</span>
+                <span class="score-number" id="score-draw">0</span>
+            </div>
+            <div class="score-card o-score" id="score-card-o">
+                <span class="player-icon">O</span>
+                <span class="score-label">PLAYER O</span>
+                <span class="score-number" id="score-o">0</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Game Status Text & Turn Timer -->
+        <div class="status-panel turn-x" id="status-panel">
+            <div class="status-header">
+                <span id="status-text">Player X's Turn</span>
+                <span class="timer-display" id="timer-display">⚡ 15s</span>
+            </div>
+            <div class="timer-bar-container">
+                <div class="timer-bar" id="timer-bar"></div>
+            </div>
+        </div>
+
+        <!-- Main Board Wrapper -->
+        <div class="board-wrapper">
+            <!-- 9x9 Game Board Grid (Generated dynamically via JS) -->
+            <div class="board" id="board"></div>
+
+            <!-- Dynamic SVG Winning Line Overlay -->
+            <svg class="winning-line-svg" id="winning-line-svg" viewBox="0 0 300 300">
+                <line class="winning-line" id="winning-line" x1="0" y1="0" x2="0" y2="0" />
+            </svg>
+        </div>
+
+        <!-- Control Action Buttons -->
+        <div class="controls">
+            <button class="btn btn-restart" id="btn-restart">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                </svg>
+                Restart Game
+            </button>
+            <button class="btn btn-reset-score" id="btn-reset-score">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 4h-3.5l-1-1h-5l-1 1H5v2h14M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12z"/>
+                </svg>
+                Reset Scores
+            </button>
+            <button class="btn btn-sound" id="btn-sound" aria-label="Toggle Sound">
+                <svg class="sound-on-icon" viewBox="0 0 24 24">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <svg class="sound-off-icon" viewBox="0 0 24 24" style="display: none;">
+                    <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="script.js" defer></script>
+</body>
+</html>
